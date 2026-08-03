@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever Us ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+
+background:linear-gradient(180deg,#0d0d17,#1c1028,#35152f);
+color:white;
+
+}
+
+.hero{
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+
+}
+
+.login{
+
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(12px);
+padding:40px;
+border-radius:25px;
+width:380px;
+text-align:center;
+box-shadow:0 0 30px rgba(255,105,180,.4);
+
+}
+
+.login h1{
+
+font-size:34px;
+margin-bottom:15px;
+
+}
+
+.login p{
+
+color:#ddd;
+margin-bottom:20px;
+
+}
+
+input{
+
+width:100%;
+padding:14px;
+border:none;
+outline:none;
+border-radius:10px;
+margin-top:15px;
+font-size:17px;
+
+}
+
+button{
+
+width:100%;
+padding:14px;
+border:none;
+margin-top:20px;
+font-size:18px;
+background:#ff4d88;
+color:white;
+border-radius:10px;
+cursor:pointer;
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+}
+
+#error{
+
+margin-top:15px;
+color:#ffb3c6;
+
+}
+
+#main{
+
+display:none;
+
+}
+
+header{
+
+padding:70px 20px;
+text-align:center;
+
+}
+
+header h1{
+
+
+font-size:55px;
+
+
+border-right:4px solid #ff7aa2;
+white-space:nowrap;
+overflow:hidden;
+display:inline-block;
+
+
+}
+
+header p{
+
+margin-top:20px;
+font-size:20px;
+color:#f4dada;
+
+}
+
+.section{
+
+max-width:1100px;
+margin:auto;
+padding:60px 25px;
+
+}
+
+.section h2{
+
+text-align:center;
+font-size:38px;
+margin-bottom:35px;
+color:#ffd1dc;
+
+}
+
+.cover{
+
+width:100%;
+max-width:450px;
+display:block;
+margin:auto;
+border-radius:20px;
+box-shadow:0 0 30px rgba(255,255,255,.2);
+
+}
+
+.letter{
+
+margin-top:40px;
+background:rgba(255,255,255,.06);
+padding:30px;
+border-radius:20px;
+line-height:2;
+font-size:18px;
+
+}
+
+.photo-grid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+margin-top:40px;
+
+}
+
+.photo-grid img{
+
+width:100%;
+height:360px;
+object-fit:cover;
+border-radius:20px;
+transition:.4s;
+
+}
+
+.photo-grid img:hover{
+
+transform:scale(1.04);
+
+}
+
+.promise{
+
+background:rgba(255,255,255,.06);
+padding:20px;
+margin-top:15px;
+border-radius:15px;
+font-size:18px;
+
+}
+
+.music{
+
+text-align:center;
+margin-top:40px;
+
+}
+
+audio{
+
+width:100%;
+max-width:550px;
+border-radius:50px;
+padding:8px;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(10px);
+box-shadow:0 0 25px rgba(255,105,180,.45);
+border:2px solid rgba(255,255,255,.15);
+
+}
+.reply{
+
+margin-top:60px;
+
+}
+
+textarea{
+
+width:100%;
+height:250px;
+border:none;
+outline:none;
+border-radius:20px;
+padding:20px;
+font-size:17px;
+
+}
+
+footer{
+
+text-align:center;
+padding:70px 20px;
+
+}
+
+footer h2{
+
+font-size:42px;
+
+}
+
+footer p{
+
+margin-top:20px;
+font-size:20px;
+color:#ffd6e7;
+
+}
+
+
+
+.hero-slider{
+
+position:relative;
+width:100%;
+max-width:500px;
+height:650px;
+margin:auto;
+overflow:hidden;
+border-radius:25px;
+background:black;
+box-shadow:0 0 30px rgba(255,255,255,.25);
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:0;
+transition:opacity 1.8s ease;
+background:black;
+display:block;
+
+}
+
+.slide.active{
+opacity:1;
+}
+.hearts{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+z-index:9999;
+}
+
+.hearts span{
+position:absolute;
+bottom:-50px;
+font-size:28px;
+animation:floatHeart 8s linear infinite;
+opacity:0.8;
+}
+
+.hearts span:nth-child(1){left:10%;animation-delay:0s;}
+.hearts span:nth-child(2){left:25%;animation-delay:1s;}
+.hearts span:nth-child(3){left:45%;animation-delay:2s;}
+.hearts span:nth-child(4){left:65%;animation-delay:3s;}
+.hearts span:nth-child(5){left:80%;animation-delay:4s;}
+.hearts span:nth-child(6){left:92%;animation-delay:5s;}
+
+@keyframes floatHeart{
+0%{
+transform:translateY(0) scale(0.8);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-110vh) scale(1.4) rotate(20deg);
+opacity:0;
+}
+}
+
+.petals{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+z-index:9998;
+}
+
+.petals span{
+position:absolute;
+top:-50px;
+font-size:26px;
+animation:fallPetals linear infinite;
+}
+
+.petals span:nth-child(1){left:5%;animation-duration:8s;}
+.petals span:nth-child(2){left:20%;animation-duration:10s;}
+.petals span:nth-child(3){left:35%;animation-duration:9s;}
+.petals span:nth-child(4){left:50%;animation-duration:11s;}
+.petals span:nth-child(5){left:65%;animation-duration:8s;}
+.petals span:nth-child(6){left:80%;animation-duration:10s;}
+.petals span:nth-child(7){left:95%;animation-duration:9s;}
+
+@keyframes fallPetals{
+0%{
+transform:translateY(-50px) rotate(0deg);
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+
+#welcomePopup{
+
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(15px);
+padding:35px;
+border-radius:25px;
+text-align:center;
+color:white;
+box-shadow:0 0 30px rgba(255,105,180,.5);
+z-index:10000;
+animation:popupFade 4s forwards;
+
+}
+
+#welcomePopup h1{
+
+margin:0;
+font-size:34px;
+
+}
+
+#welcomePopup p{
+
+margin-top:15px;
+font-size:20px;
+line-height:1.6;
+
+}
+
+@keyframes popupFade{
+
+0%{
+opacity:0;
+transform:translate(-50%,-50%) scale(.8);
+}
+
+15%{
+opacity:1;
+transform:translate(-50%,-50%) scale(1);
+}
+
+80%{
+opacity:1;
+}
+
+100%{
+opacity:0;
+visibility:hidden;
+}
+
+}
+
+.envelope{
+text-align:center;
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(12px);
+padding:35px;
+border-radius:25px;
+margin:40px auto;
+max-width:550px;
+box-shadow:0 0 30px rgba(255,105,180,.4);
+}
+
+.envelope h2{
+margin:15px 0;
+font-size:34px;
+color:#ffd6e7;
+}
+
+.envelope p{
+font-size:20px;
+margin-bottom:25px;
+}
+
+.envelope button{
+background:#ff4d88;
+color:white;
+border:none;
+padding:15px 35px;
+font-size:18px;
+border-radius:50px;
+cursor:pointer;
+transition:.3s;
+}
+
+.envelope button:hover{
+transform:scale(1.08);
+background:#ff2f73;
+}
+
+.stars{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:-2;
+overflow:hidden;
+}
+
+.stars span{
+position:absolute;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 10px white;
+animation:twinkle 2s infinite alternate;
+}
+
+.stars span:nth-child(1){top:8%;left:12%;animation-delay:0s;}
+.stars span:nth-child(2){top:18%;left:70%;animation-delay:.4s;}
+.stars span:nth-child(3){top:28%;left:30%;animation-delay:.8s;}
+.stars span:nth-child(4){top:40%;left:82%;animation-delay:1.2s;}
+.stars span:nth-child(5){top:58%;left:18%;animation-delay:1.6s;}
+.stars span:nth-child(6){top:72%;left:55%;animation-delay:2s;}
+.stars span:nth-child(7){top:82%;left:90%;animation-delay:2.4s;}
+.stars span:nth-child(8){top:12%;left:48%;animation-delay:2.8s;}
+
+@keyframes twinkle{
+0%{
+opacity:.2;
+transform:scale(.7);
+}
+100%{
+opacity:1;
+transform:scale(1.8);
+}
+}
+
+
+#finalMessage{
+
+margin-top:50px;
+padding:40px;
+border-radius:25px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(12px);
+box-shadow:0 0 35px rgba(255,105,180,.35);
+
+}
+
+#finalMessage h1{
+
+font-size:40px;
+margin-bottom:20px;
+
+}
+
+#finalMessage h2{
+
+font-size:32px;
+color:#ffd6e7;
+margin-bottom:20px;
+
+}
+
+#finalMessage p{
+
+font-size:22px;
+line-height:2;
+
+}
+
+#loveBtn{
+
+margin-top:30px;
+padding:18px 35px;
+font-size:22px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+background:#ff4d88;
+color:white;
+transition:.4s;
+
+}
+
+#loveBtn:hover{
+
+transform:scale(1.08);
+box-shadow:0 0 30px hotpink;
+
+}
+
+#proposalScreen{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.95);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:99999;
+
+}
+
+.proposalBox{
+
+width:90%;
+max-width:700px;
+padding:45px;
+border-radius:30px;
+text-align:center;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+box-shadow:0 0 40px rgba(255,105,180,.45);
+
+animation:popup .8s ease;
+
+}
+
+.proposalBox h2{
+
+font-size:42px;
+margin:20px 0;
+color:#ffd6e7;
+
+}
+
+.proposalBox p{
+
+font-size:22px;
+line-height:2;
+
+}
+
+#yesBtn{
+
+margin-top:35px;
+padding:18px 45px;
+font-size:22px;
+background:#ff4d88;
+color:white;
+border:none;
+border-radius:50px;
+cursor:pointer;
+transition:.3s;
+
+}
+
+#yesBtn:hover{
+
+transform:scale(1.08);
+
+box-shadow:0 0 35px hotpink;
+
+}
+
+@keyframes popup{
+
+from{
+
+opacity:0;
+transform:scale(.7);
+
+}
+
+to{
+
+opacity:1;
+transform:scale(1);
+
+}
+
+}
+
+.cursor-heart{
+position:fixed;
+font-size:18px;
+pointer-events:none;
+animation:heartFloat 1s linear forwards;
+z-index:99999;
+}
+
+@keyframes heartFloat{
+
+0%{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+
+100%{
+opacity:0;
+transform:translateY(-35px) scale(1.8);
+}
+
+}
+
+#loadingScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(180deg,#0d0d17,#1c1028,#35152f);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:999999;
+animation:fadeOut 3s forwards;
+}
+
+#loadingScreen h1{
+font-size:70px;
+animation:pulse 1s infinite;
+}
+
+#loadingScreen h2{
+margin-top:20px;
+font-size:34px;
+color:#ffd6e7;
+}
+
+#loadingScreen p{
+margin-top:15px;
+font-size:20px;
+color:white;
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.2);}
+}
+
+@keyframes fadeOut{
+0%,85%{
+opacity:1;
+visibility:visible;
+}
+100%{
+opacity:0;
+visibility:hidden;
+}
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<div id="loadingScreen">
+
+<h1>❤️</h1>
+
+<h2>Loading Memories...</h2>
+
+<p>Please Wait... 🌹</p>
+
+</div>
+
+<body>
+
+<div class="stars">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+
+<div class="petals">
+<span>🌹</span>
+<span>🌹</span>
+<span>🌸</span>
+<span>🌹</span>
+<span>🌸</span>
+<span>🌹</span>
+<span>🌸</span>
+</div>
+
+
+<div id="welcomePopup">
+
+    <h1>❤️ For My Forever Person ❤️</h1>
+
+    <p>
+        Made with all my love,
+        just for you... 🥹💖
+    </p>
+
+</div>
+
+
+<div class="hero" id="login">
+
+<div class="login">
+
+<h1>❤️ Forever Us ❤️</h1>
+
+<p>
+A small place made only for us...
+</p>
+
+<input
+type="password"
+id="password"
+placeholder="Enter Password">
+
+<button onclick="checkPassword()">
+Open My Heart ❤️
+</button>
+
+<p id="error"></p>
+
+</div>
+
+</div>
+
+<div id="main">
+
+
+<div class="envelope">
+
+💌
+
+<h2>Open My Heart ❤️</h2>
+
+<p>Click the letter below to read my heart...</p>
+
+<button onclick="openLetter()">
+Open Letter 💖
+</button>
+
+</div>
+
+
+<header>
+
+<h1 id="typing"></h1>
+
+<p>
+
+Every love story is beautiful...
+But ours is my favourite.
+
+</p>
+
+</header>
+
+<section class="section">
+
+<div class="hero-slider">
+
+    <img src="photo1.jpg" class="slide active">
+
+    <img src="photo2.jpg" class="slide">
+
+</div>
+<div class="letter">💌
+
+Hello mera Kuchupuchu Baby... 🐥❤️
+
+Sabse pehle...
+I am sorry agar meri kisi bhi baat ne tumhe kabhi hurt kiya ho.
+
+Main perfect nahi hoon...
+aur shayad kabhi ban bhi na paun...
+lekin ek baat hamesha sach rahegi—
+
+❤️ Main tumse bahut pyaar karti hoon.
+
+Kabhi kabhi hum dono itna lad lete hain ki lagta hai jaise sab khatam ho gaya...
+
+Lekin phir jab main humari photos dekhti hoon...
+humari memories yaad karti hoon...
+toh sirf ek hi baat dil me aati hai...
+
+"Ye wahi insaan hai jiske saath maine apni poori zindagi sochi thi."
+
+🥺❤️
+
+Tum pehle sirf mere boyfriend nahi the...
+
+Tum mere best friend bhi the...
+
+Aur aaj bhi...
+mere liye tum dono ho.
+
+Bas shayad hum dono kahin na kahin thak gaye hain...
+
+Lekin main...
+humse kabhi nahi thaki.
+
+❤️
+
+Mujhe tumhari har choti baat yaad hai...
+
+Tumhara hasna...
+
+Mera pareshaan karna...
+
+Humara bina wajah hasna...
+
+Video calls...
+
+Good Morning...
+
+Good Night...
+
+Random selfies...
+
+Aur woh moments...
+
+Jab sirf tumhare gale lagkar lagta tha ki duniya me aur kuch nahi chahiye.
+
+✨
+
+Narazgi bhi unhi se hoti hai...
+
+Jinse mohabbat had se zyada hoti hai...
+
+❤️
+
+Main tumhe khona nahi chahti.
+
+Main sirf itna chahti hoon...
+
+Ki hum ek baar phir se...
+
+Naye sir se...
+
+Ek dusre ko choose kare.
+
+Bina ego ke.
+
+Bina past ke.
+
+Bina gusse ke.
+
+Sirf pyaar ke saath.
+
+❤️
+
+<img src="photo2.jpg" class="cover">
+
+<div class="letter">
+
+Tumne shayad notice nahi kiya...
+
+Lekin tumhari ek ek baat mujhe bahut affect karti hai.
+
+Jab tum gusse me baat karte ho...
+
+Jab tum gali dete ho...
+
+Jab trust nahi karte...
+
+Toh main bahar se strong dikhne ki koshish karti hoon...
+
+Par andar se toot jaati hoon.
+
+Main ye nahi keh rahi ki galti sirf tumhari hai.
+
+Galtiyan hum dono se hui hain.
+
+Aur isliye...
+
+Main punishment nahi...
+
+Ek nayi beginning maang rahi hoon.
+
+🌸
+
+Shayad main overthink karti hoon...
+
+Shayad main emotional hoon...
+
+Lekin mera dil kabhi tumhare alawa kahin nahi gaya.
+
+Aur na hi jayega.
+
+❤️
+
+Mujhe bas mera pehla wala baccha wapas chahiye...
+
+Jo mujhe samajhta tha...
+
+Jo meri hasi ki wajah banta tha...
+
+Jo meri aankhon me aansu dekhkar khud pareshan ho jata tha.
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>📸 Our Beautiful Memories ❤️</h2>
+
+<div class="photo-grid">
+
+<img src="photo1.jpg">
+
+<img src="photo2.jpg">
+
+<img src="photo3.jpg">
+
+<img src="photo4.jpg">
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>❤️ Humare Waade ❤️</h2>
+
+<div class="promise">🌸 Hamesha pyaar se baat karenge, chahe kitni bhi badi problem ho.</div>
+
+<div class="promise">🤝 Kisi bhi baat ko bina soche samjhe assume nahi karenge, pehle ek dusre se poochhenge.</div>
+
+<div class="promise">💖 Gali, disrespect aur hurt karne wale words kabhi use nahi karenge.</div>
+
+<div class="promise">🌙 Agar ladai hogi to usi din solve karne ki poori koshish karenge.</div>
+
+<div class="promise">🏡 Hum apni personal baatein sabke saamne discuss nahi karenge.</div>
+
+<div class="promise">🚀 Hum dono apne future aur career ke liye milkar mehnat karenge.</div>
+
+<div class="promise">🕊️ Past ki galtiyon ko baar baar yaad nahi dilayenge.</div>
+
+<div class="promise">❤️ Har din ek dusre ko dobara choose karenge.</div>
+
+</section>
+
+<section class="section">
+
+<h2>❤️ Together Since ❤️</h2>
+
+<div id="loveCounter"
+style="
+text-align:center;
+font-size:34px;
+font-weight:bold;
+line-height:1.8;
+color:#ffd6e7;">
+Loading...
+</div>
+
+</section>
+
+<section class="section music">
+
+<h2>🎵 Our Song 🎵</h2>
+
+<p style="font-size:18px;color:#ffd6e7;margin-top:10px;">
+🎧 Put on your headphones and listen with your heart... ❤️
+</p>
+
+<h3 style="margin-top:20px;font-size:28px;color:#fff;">
+🎶 Only Mine
+</h3>
+
+<p style="color:#ffc6d6;">
+— Darshan Raval ❤️
+</p>
+
+
+<audio controls>
+
+<source src="only-mine.mp3" type="audio/mpeg">
+
+</audio>
+
+<p style="margin-top:20px;color:#ffd6e7;">
+
+Jab bhi ye song chale...
+Bas itna yaad rakhna...
+
+Main aaj bhi tumse utna hi pyaar karti hoon jitna pehle karti thi... ❤️
+
+</p>
+
+</section>
+
+<section class="section reply">
+
+<h2>✍️ Your Turn ❤️</h2>
+
+<p style="text-align:center;margin-bottom:20px;">
+
+Ab meri baatein tumne padh li...
+
+Ab jo bhi tumhare dil me ho...
+
+Yaha likh dena...
+
+Main waada karti hoon...
+
+Main bina gusse ke...
+
+Sirf pyaar se padhungi. 🥺❤️
+
+</p>
+
+<textarea placeholder="Write your heart here... ❤️"></textarea>
+
+
+
+</section>
+
+<footer>
+
+<h2>💍 Forever & Always ❤️</h2>
+
+<div id="finalMessage">
+
+❤️
+
+<h1>
+No Matter What Happens...
+</h1>
+
+<h2>
+I'll Always Choose You.
+</h2>
+
+<p>
+
+From 14 February 2025...
+
+Till My Last Breath...
+
+You'll Always Be My Favourite Person.
+
+🥹❤️
+
+</p>
+
+<button id="loveBtn">
+
+❤️ I Love You Forever ❤️
+
+</button>
+
+</div>
+
+
+<p>
+
+"I still choose you.
+
+Today...
+
+Tomorrow...
+
+And Every Tomorrow."
+
+❤️
+
+</p>
+
+</footer>
+
+<div id="proposalScreen">
+
+<div class="proposalBox">
+
+<h1>💍</h1>
+
+<h2>Will You Stay With Me Forever?</h2>
+
+<p>
+
+No matter how many fights...
+
+No matter how many misunderstandings...
+
+I still choose you.
+
+Every single day.
+
+❤️
+
+</p>
+
+<button id="yesBtn">
+
+YES, ALWAYS ❤️
+
+</button>
+
+</div>
+
+</div>
+
+
+</div>
+
+<script>
+
+
+function openLetter(){
+
+document.querySelector(".envelope").style.display="none";
+
+document.querySelector("header").style.display="block";
+
+document.querySelectorAll(".section").forEach(function(section){
+section.style.display="block";
+});
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+document.getElementById("typing").innerHTML="";
+i=0;
+typeWriter();
+
+
+}
+
+
+function checkPassword(){
+
+let pass=document.getElementById("password").value;
+
+if(pass==="Anijan2607"){
+
+document.getElementById("login").style.display="none";
+
+document.getElementById("main").style.display="block";
+
+document.querySelector(".envelope").style.display="block";
+
+document.querySelector("header").style.display="none";
+
+document.querySelectorAll(".section").forEach(function(section){
+section.style.display="none";
+});
+
+window.scrollTo(0,0);
+
+}
+
+else{
+
+document.getElementById("error").innerHTML="❌ Wrong Password";
+
+}
+
+}
+const slides = document.querySelectorAll(".slide");
+
+let current = 0;
+
+setInterval(() => {
+
+    slides[current].classList.remove("active");
+
+    current = (current + 1) % slides.length;
+
+    slides[current].classList.add("active");
+
+}, 3000);
+
+
+const text = "Hello Mera Kuchupuchu Baby 🐥❤️";
+
+let i = 0;
+
+function typeWriter(){
+
+if(i < text.length){
+
+document.getElementById("typing").innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,100);
+
+}
+
+}
+
+
+const startDate = new Date("2025-02-14T00:00:00");
+
+function updateLoveCounter(){
+
+const now = new Date();
+
+const diff = now - startDate;
+
+const days = Math.floor(diff / (1000*60*60*24));
+
+const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+
+const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+
+const seconds = Math.floor((diff % (1000*60)) / 1000);
+
+document.getElementById("loveCounter").innerHTML =
+`
+${days} Days ❤️<br>
+${hours} Hours 💕<br>
+${minutes} Minutes 💖<br>
+${seconds} Seconds 💍
+`;
+
+}
+
+
+setInterval(updateLoveCounter,1000);
+
+updateLoveCounter();
+
+document.addEventListener("mousemove",function(e){
+
+const heart=document.createElement("div");
+
+heart.className="cursor-heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=e.clientX+"px";
+
+heart.style.top=e.clientY+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(function(){
+
+heart.remove();
+
+},1000);
+
+});
+
+window.onload=function(){
+
+setTimeout(function(){
+
+document.getElementById("loadingScreen").style.display="none";
+
+},3000);
+
+};
+
+
+</script>
+
+</body>
+
+</html>
